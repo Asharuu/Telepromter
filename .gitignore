@@ -1,5 +1,6 @@
 # Rust build artifacts
 /target/
+/teleprompter.exe
 **/*.rs.bk
 *.pdb
 

@@ -11,15 +11,21 @@ use app::TeleprompterApp;
 use eframe::egui;
 
 fn main() -> eframe::Result<()> {
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title("Stealth Teleprompter")
+        .with_inner_size([640.0, 280.0])
+        .with_min_inner_size([320.0, 140.0])
+        .with_transparent(true)
+        .with_decorations(false)
+        .with_always_on_top()
+        .with_resizable(true);
+
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png")) {
+        viewport = viewport.with_icon(icon);
+    }
+
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_title("Stealth Teleprompter")
-            .with_inner_size([640.0, 280.0])
-            .with_min_inner_size([320.0, 140.0])
-            .with_transparent(true)
-            .with_decorations(false)
-            .with_always_on_top()
-            .with_resizable(true),
+        viewport,
         ..Default::default()
     };
 
